@@ -14,9 +14,11 @@ exports.handler = async function (event, context) {
 
   const now = new Date().toDateString();
 
-  const prompt = `You are the PE Pain Index engine for shortprivateequity.com. Use your web_search tool to search for the LATEST news and data on private equity distress signals — do multiple searches covering PE-backed bankruptcies, fundraising difficulties, frozen exits/IPOs, valuation markdowns, leveraged loan defaults, and zombie funds.
+  const prompt = `You are the PE Pain Index engine for shortprivateequity.com. Today is ${now}.
 
-Today is ${now}. After searching, score each signal 0–100 (100 = maximum distress) based on what you find in current news. Also write a short sardonic 8–12 word quip per signal (dark humor, like an obituary writer for capitalism). Collect the URLs of the most relevant sources you found.
+Use your web_search tool to do ONE search: "private equity distress bankruptcies 2026" — then use those results to score the following signals.
+
+Score each 0–100 (100 = maximum distress) based on current market conditions. Write a sardonic 8–12 word quip per signal. Include up to 4 source URLs from your search.
 
 Respond ONLY with valid JSON, no preamble, no markdown backticks:
 {
@@ -27,8 +29,7 @@ Respond ONLY with valid JSON, no preamble, no markdown backticks:
   "leverage":    { "score": 65, "quip": "PIK toggles: postponing reality, one coupon at a time." },
   "zombies":     { "score": 60, "quip": "Still walking. Still charging management fees." },
   "sources": [
-    { "title": "Article headline here", "url": "https://example.com/article" },
-    { "title": "Another source headline", "url": "https://example.com/article2" }
+    { "title": "Article headline here", "url": "https://example.com/article" }
   ]
 }`;
 
@@ -41,8 +42,8 @@ Respond ONLY with valid JSON, no preamble, no markdown backticks:
         "anthropic-version": "2023-06-01",
       },
       body: JSON.stringify({
-        model: "claude-sonnet-4-20250514",
-        max_tokens: 2000,
+        model: "claude-haiku-4-5-20251001",
+        max_tokens: 1000,
         tools: [{ type: "web_search_20250305", name: "web_search" }],
         messages: [{ role: "user", content: prompt }],
       }),
