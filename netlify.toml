@@ -2,9 +2,6 @@
   publish = "."
   functions = "functions"
 
-[functions]
-  timeout = 30
-
 [[headers]]
   for = "/.netlify/functions/*"
   [headers.values]
